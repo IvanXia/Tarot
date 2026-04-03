@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>塔罗模拟器 · 抽牌与牌阵</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>塔罗模拟器</h1>
+      <p>选择牌阵、抽取牌面，点击任意一张查看释义（娱乐与自省用途）。</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="spreadSelect">牌阵</label>
+        <select id="spreadSelect" aria-describedby="spreadDesc"></select>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="reversedToggle" checked />
+        允许逆位
+      </label>
+      <button type="button" class="btn-draw" id="drawBtn">重新抽牌</button>
+      <p id="spreadDesc"></p>
+    </div>
+
+    <main id="board" class="board" aria-live="polite"></main>
+
+    <footer>
+      <p>牌义为常见韦特系解读的缩写版，仅供参考；重大决定请结合现实与专业意见。</p>
+      <p>
+        牌面图像来自开源项目
+        <a href="https://github.com/searge/tarot" target="_blank" rel="noopener noreferrer">searge/tarot</a>
+        （Rider–Waite 系，CC&nbsp;BY-SA&nbsp;4.0），经 jsDelivr 加载。
+      </p>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="modal__close" id="modalClose" aria-label="关闭">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="tarot-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
